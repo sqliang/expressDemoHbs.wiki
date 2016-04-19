@@ -44,6 +44,46 @@ app.use('/user/:id',function(req,res,next){
     next();
 });
 ```
+## 路由层中间件
+路由层中间件的工作方式与应用层中间件基本一样，差异之处只是它绑定在路由实例express.Router()上
+```javascript
+var router = express.Router();
+```
+### 使用方式
+1. router.use()
+2. router.METHOD()(即HTTP的get，post,put,delete等方法)
+```javascript
+var app = express();
+var router = express.Router();
+
+// a middleware function with no mount path. This code is executed for every request to the router.
+router.use(function(req, res, next){
+  console.log('Time:',Date.now());
+});
+// a middleware sub-stack shows request info for any type of HTTP request to the /user/:id path
+router.use('/user/:id',function(req, res, next){
+  console.log('Request URL:',req.originalUrl);
+  next();
+},function(req, res, next){
+  console.log('Request Type:',req.method);
+  next();
+});
+// a middleware sub-stack that handles GET requests to the /user/:id path
+router .get('/user/:id',function(req, res, next){
+  console.log(req.params.id);
+  if(req.params.id == 0){
+     next('route');
+  }else{
+     next();
+  }
+  res.render('regular')
+});
+// handle for the /use/:id path,which renders a special page.
+router.get('/user/:id',function(req, res,next){
+  console.log(req.params.id);
+  req.render('special');
+});
+```
 
 
 
