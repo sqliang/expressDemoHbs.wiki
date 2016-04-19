@@ -83,6 +83,8 @@ router.get('/user/:id',function(req, res,next){
   console.log(req.params.id);
   req.render('special');
 });
+
+module.exports = router;
 ```
 
 
