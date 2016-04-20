@@ -87,5 +87,18 @@ router.get('/user/:id',function(req, res,next){
 module.exports = router;
 ```
 
+## 错误处理中间件
+> 错误处理中间件始终采用四个变量，必须提供四个变量来将函数标识为错误处理中间件函数。即使无需next对象，也必须指定该对象以保证特征符的有效性。否则，next对象讲被解释为常规中间件，从而无法处理错误。
+
+```javascript
+app.use(function(err, req, res, next){
+  console.error(err.stack);
+  res.status(500).send('something broke');
+});
+```
+## 内置中间件
+自V4.x起，Express不再依赖Connect.除express.static外，先前Express随附的所有中间函数现在以单独模块的形式提供。
+
+
 
 
